@@ -1,5 +1,5 @@
-# Scraplines: the PG-13 edition of Scrapline 2.0. Runs after every other edit file (assemble32pg.py).
-# What and why: PG13_AUDIT.md. Every changed string, before and after: PG13_TEXT_CHANGES.md.
+# Scraplines: an edition of Scrapline 2.0 with the darker jobs taken out. Runs after every other edit file (assemble32pg.py).
+# What and why: docs/AUDIT.md. Every changed string, before and after: docs/TEXT_CHANGES.md.
 # Code that is easier as code (crew events, the village fence, the Hollowtusk warden, save cleaning) is p32pg_a_edition.js.
 
 def CUT(a, b, note=''):
@@ -22,20 +22,19 @@ def LINE(prefix, new, cnt=1):
 
 # ---------- edition identity ----------
 E('<title>Scrapline</title>', '<title>Scraplines</title>')
-E('Version 2.0<br>', 'Version 2.0 · PG-13<br>')
-# both offline apps live on mirel65.github.io and share its storage: the PG-13 edition keeps its own save
+# both offline apps live on mirel65.github.io and share its storage: the Scraplines edition keeps its own save
 E("const SAVE_KEY = 'scrapline-v14-save';", "const SAVE_KEY = 'scraplines-pg13-save';")
 
 # ---------- (a) pressed labour -> hired Oskai crews ----------
 E("'LABOUR CAMP · NO ENTRY'", "'CREW VILLAGE · PRIVATE'", 7)
 E("'LABOUR PEN · NO ENTRY'", "'CREW VILLAGE · PRIVATE'")
 E("// a pressed Oskai labourer: the natives' build and pale headdress, a rag kilt, no weapon",
-  "// an Oskai crew hand (PG-13 edition: hired, paid in wages, rice and tools): the natives' build and pale headdress, a work kilt and the company's hi-vis sash")
+  "// an Oskai crew hand (Scraplines edition: hired, paid in wages, rice and tools): the natives' build and pale headdress, a work kilt and the company's hi-vis sash")
 E("ctx.fillStyle = '#6e5a3c'; ctx.beginPath(); ctx.ellipse(-1.2, 0, 2.6, 5.6, 0, 0, TAU); ctx.fill();",
   "ctx.fillStyle = '#6e5a3c'; ctx.beginPath(); ctx.ellipse(-1.2, 0, 2.6, 5.6, 0, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(232,222,120,.85)'; ctx.fillRect(-1.6, -5.6, 1.4, 11.2);")
 # the V28 labour-camp events: replaced by the crew events pushed in p32pg_a_edition.js (same ids, weights and effects)
 CUT("DAY_EVENTS.push(\n  { id: 'escape', title: 'Escape from the pen'", "// ================= V29: soundtrack, ambience, and audio that comes back",
-    "// (PG-13 edition: the crew events are in p32pg_a_edition.js)\n")
+    "// (Scraplines edition: the crew events are in p32pg_a_edition.js)\n")
 # the old 'deep' kit's camp (Kethra's picture before its V25 layout): a rail fence, not wire
 E("    // the labour camp: Oskai huts inside a wire pen, our guard post at its gate", "    // the crew village: Oskai huts inside a rail fence, a company post at its gate")
 E("g.strokeStyle = 'rgba(160,160,148,.5)'; g.lineWidth = 1; g.setLineDash([5, 3]); rrect(g, K.x - 85, K.y - 95, 170, 180, 8);", "g.strokeStyle = 'rgba(120,94,62,.6)'; g.lineWidth = 1; g.setLineDash([16, 10]); rrect(g, K.x - 85, K.y - 95, 170, 180, 8);")
@@ -51,7 +50,7 @@ E("take the crater floor. The Oskai who stay will work the mine.'", "take the cr
 LINE("if (U || (SAVE.day >= 4 && Math.random() < 0.3)) add('cull');", None)
 LINE("if (U || (SAVE.day >= 6 && Math.random() < 0.25)) add('captives');", None)
 E("  // V19: the other clients. The Colonial Authority pays little but steadily, the Research Division pays well and asks\n  // for things nobody else would, and the Black Market pays in cash through a fence and never says where it came from.",
-  "  // V19: the other clients. The Colonial Authority pays little but steadily, and the Black Market pays in cash through a\n  // fence and never says where it came from. (PG-13 edition: no Research Division work, no shrine job.)")
+  "  // V19: the other clients. The Colonial Authority pays little but steadily, and the Black Market pays in cash through a\n  // fence and never says where it came from. (Scraplines edition: no Research Division work, no shrine job.)")
 LINE("case 'cull': return { type: 'COLLECTION'", None)
 LINE("case 'captives': return { type: 'CAPTURE'", None)
 LINE("case 'cull': return win ?", None)
@@ -60,7 +59,7 @@ LINE(": M.id === 'captives' ? `<div><dt>Prisoners</dt>", None)
 LINE("frd:    { name: 'Federation Research Division', c: '#d9e4e1' },", None)
 LINE("SPEAKERS.ASHE = { tag: 'DR. ASHE', c: '#d9e4e1' };", None)
 CUT("// ================= the Federation Research Division: specimens =================", "function paintStones(g, x, y, R, n, seed) {",
-    "// (PG-13 edition: the Research Division's specimen jobs are not in this build; paintStones below is shared)")
+    "// (Scraplines edition: the Research Division's specimen jobs are not in this build; paintStones below is shared)")
 CUT("// ---------- prisoners: Oskai who give up instead of running ----------", "// ================= the Black Market: work that comes through a fence, paid in cash =================")
 E("Kestrel Mining, the Colonial Authority, the Federation Research Division and the Black Market all post work.", "Kestrel Mining, the Colonial Authority and the Black Market all post work.")
 LINE("if (id === 'captives' && win) S.taken += G.ms.loaded || 0;", None)

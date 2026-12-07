@@ -557,7 +557,7 @@ b.ok{color:var(--ok);font-weight:600}
         <button data-tab="army">Army</button>
       </nav>
       <section id="hq-body" class="list"></section>
-      <footer class="hq-foot"><span>Version 2.0 · PG-13<br>Progress saves in this browser.</span><span class="foot-btns"><button id="hq-reset">Reset save</button></span></footer>
+      <footer class="hq-foot"><span>Version 2.0<br>Progress saves in this browser.</span><span class="foot-btns"><button id="hq-reset">Reset save</button></span></footer>
     </div>
   </div>
 
@@ -936,7 +936,7 @@ function refreshOffers() {
   if (!F.rustgate && (U || (SAVE.day >= 8 && SAVE.rook))) add('jfort');
   if (!F.bulwark && !F.rustgate && (U || (SAVE.day >= 6 && SAVE.rook))) add('bulwark');
   // V19: the other clients. The Colonial Authority pays little but steadily, and the Black Market pays in cash through a
-  // fence and never says where it came from. (PG-13 edition: no Research Division work, no shrine job.)
+  // fence and never says where it came from. (Scraplines edition: no Research Division work, no shrine job.)
   if (U || (SAVE.day >= 3 && Math.random() < 0.35)) add('homestead', { pay: 70000 + Math.min(40000, SAVE.day * 2500), place: pick(HOMESTEADS) });
   if (!F.tusk && (U || (SAVE.day >= 5 && Math.random() < 0.3))) add('trophy');
   if (U || (SAVE.day >= 5 && Math.random() < 0.3)) add('heist', newFence());
@@ -8109,7 +8109,7 @@ MISSIONS.homestead = {
   scout: () => [HS.C],
 };
 
-// (PG-13 edition: the Research Division's specimen jobs are not in this build; paintStones below is shared)
+// (Scraplines edition: the Research Division's specimen jobs are not in this build; paintStones below is shared)
 function paintStones(g, x, y, R, n, seed) {
   const rnd = mulberry32(seed);
   g.strokeStyle = 'rgba(200,190,160,.16)'; g.lineWidth = 1.5; g.setLineDash([3, 5]); g.beginPath(); g.ellipse(x, y, R, R * 0.8, 0, 0, TAU); g.stroke(); g.setLineDash([]);
@@ -14552,7 +14552,7 @@ function lifeArms(col, walk, act, carry) {
   ctx.fillStyle = col;
   for (const s of [-1, 1]) { ctx.save(); ctx.translate(0, s * 4.6); ctx.rotate(fwd ? -s * 0.35 : 0); rrect(ctx, fwd ? -0.5 : -2 + s * sw, -1.2, fwd ? 6.5 : 4.5, 2.4, 1.2); ctx.fill(); ctx.restore(); }
 }
-// an Oskai crew hand (PG-13 edition: hired, paid in wages, rice and tools): the natives' build and pale headdress, a work kilt and the company's hi-vis sash
+// an Oskai crew hand (Scraplines edition: hired, paid in wages, rice and tools): the natives' build and pale headdress, a work kilt and the company's hi-vis sash
 function drawOskaiWorker(x, y, a, walk, carry, act, t, crouch) {
   ctx.save(); ctx.translate(x, y); ctx.scale(LIFE_K, LIFE_K); shadow(1.5, 2.5, 7, 6); ctx.rotate(a);
   if (crouch) ctx.scale(0.84, 0.84);
@@ -17787,7 +17787,7 @@ function campK(label) {
   const m = C[s.id]; if (SAVE.day > m.until) { delete C[s.id]; return 1; } return m.k;
 }
 function campSet(id, k, nights) { const F = SAVE.flags || (SAVE.flags = {}), C = F.camp || (F.camp = {}); C[id] = { k, until: SAVE.day + nights }; }
-// (PG-13 edition: the crew events are in p32pg_a_edition.js)
+// (Scraplines edition: the crew events are in p32pg_a_edition.js)
 
 // ================= V29: soundtrack, ambience, and audio that comes back =================
 // Everything here is synthesised with Web Audio at run time: no audio files. One scheduler tick (AU_TICK ms) does it
@@ -24776,8 +24776,8 @@ caveConstrain = function (e) {
   _vkCaveConstrain(e);
 };
 
-// ================= Scraplines: the PG-13 edition (V32pg) =================
-// Same game as Scrapline 2.0 with the darker jobs taken out (see PG13_AUDIT.md). The Oskai who work the claimed sites
+// ================= Scraplines: the edition without the darker jobs (V32pg) =================
+// Same game as Scrapline 2.0 with the darker jobs taken out (see docs/AUDIT.md). The Oskai who work the claimed sites
 // are hired crews paid in wages, rice and tools; they live in their own villages beside the sites, can walk off the job
 // and go on strike. The Research Division's two jobs and the shrine robbery are gone; Old Hollowtusk is moved, not shot.
 // Text changes ride edits32pg.py; this file holds what is easier as code.

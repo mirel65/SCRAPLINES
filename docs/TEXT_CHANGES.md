@@ -1,6 +1,6 @@
-# Scraplines (PG-13 edition): text changes
+# Scraplines: text changes
 
-Every player-facing string the PG-13 edition changes, removes or adds, against Scrapline 2.0. SITE, FENCE and N stand for the site, fence and number the game fills in.
+Every player-facing string Scraplines changes, removes or adds, against Scrapline 2.0. SITE, FENCE and N stand for the site, fence and number the game fills in.
 
 ## Changed (before → after)
 
@@ -9,7 +9,6 @@ Every player-facing string the PG-13 edition changes, removes or adds, against S
 | Where | Before | After |
 | --- | --- | --- |
 | Page title | Scrapline | Scraplines |
-| HQ footer | Version 2.0 | Version 2.0 · PG-13 |
 
 ### Site signs (8 sites)
 

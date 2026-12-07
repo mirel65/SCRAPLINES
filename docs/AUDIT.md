@@ -1,8 +1,8 @@
-# Scraplines (PG-13 edition): content audit
+# Scraplines: content audit
 
 Source audited: the full Scrapline 2.0 source (`v31/`, every part file, edit script and `base.html`). I extracted every prose string (about 3,700) and checked every one, then went through the systems that hold the risky material: contract offers, mission definitions, morning and camp events, site layouts and their art, Records and Market. Each finding below gives where it is, what it is, the category and the decision.
 
-Categories: **a** slavery, servitude or forced labour; **b** hunting rare species; **c** unethical experiments; **d** anything else above PG-13.
+Categories: **a** slavery, servitude or forced labour; **b** hunting rare species; **c** unethical experiments; **d** anything else too dark for this edition.
 
 ## a. Forced labour
 
@@ -37,7 +37,7 @@ Categories: **a** slavery, servitude or forced labour; **b** hunting rare specie
 | c3 | `p_stats.js` | Records: "Taken alive · Oskai handed to the Division" | **Remove**; the counter is cleared from imported saves. |
 | c4 | `p_save.js` `CLIENTS.frd`, `p_clients.js` `SPEAKERS.ASHE`, help text, Records family | The Federation Research Division as a client | **Remove** the client and its voice; the help text lists three clients; the Records family "Research Division" (which held the hunt and survey anyway) becomes "Hunts and surveys". |
 
-## d. Other PG-13 issues
+## d. Other issues
 
 | # | Where | What | Decision |
 | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Categories: **a** slavery, servitude or forced labour; **b** hunting rare specie
 | d4 | Several | Mild "God" / "thank god", "buy me a drink", "a hanging offence. Nobody has ever been hanged." | **Keep.** Mild; no drunkenness, no execution. |
 | d5 | `p_sanctum.js`, `p_column.js`, `p_wagons.js` | Settlers and children in danger at Glory Hill, Kell's Ford and on the convoy | **Keep.** Peril and rescue; no harm to children is described. |
 | d6 | Engine (V30) | Bodies stay on the field | **Keep.** The user asked for it; the bodies are plain silhouettes, no gore. |
-| d7 | Combat with the Oskai and Varr, raids on their camps, villages and holds | **Keep.** Armed defenders, PG-13 war-film level; the story stays. |
+| d7 | Combat with the Oskai and Varr, raids on their camps, villages and holds | **Keep.** Armed defenders, war-film level; the story stays. |
 | d8 | `p_venn.js` heist, black-market fences | Smuggling | **Keep.** |
 | d9 | `p_save.js` event *A crate at the gate* | Starglass "wrapped in a Kestrel uniform" | **Keep.** A hint, nothing shown. |
 | d10 | `p_lines.js` | "They're poking me with sticks." (MULE about spears) | **Keep.** Banter about the weapons, not the people. |
@@ -55,7 +55,7 @@ Categories: **a** slavery, servitude or forced labour; **b** hunting rare specie
 
 ## Edition identity and saves
 
-- Title "Scraplines"; HQ footer "Version 2.0 · PG-13".
+- Title "Scraplines"; HQ footer "Version 2.0" (as in the original).
 - Save key `scraplines-pg13-save` (the original edition uses `scrapline-v14-save`; both offline apps share the origin mirel65.github.io). Save version 14 and the SCRAP1 save-code format are unchanged, so a code from the original edition loads here. On every load path (`desertFill()`), contracts of the removed kinds (`cull`, `captives`, `relics`) are dropped and the "taken alive" counter is cleared, and the cleaned save is written back. A Hollowtusk contract carried over becomes the wardens' relocation; labour-camp output effects (`SAVE.flags.camp`) carry over as crew effects.
 
 ## What still matches the old keywords in the built page, and why it is fine

@@ -1,5 +1,5 @@
-// ================= Scraplines: the PG-13 edition (V32pg) =================
-// Same game as Scrapline 2.0 with the darker jobs taken out (see PG13_AUDIT.md). The Oskai who work the claimed sites
+// ================= Scraplines: the edition without the darker jobs (V32pg) =================
+// Same game as Scrapline 2.0 with the darker jobs taken out (see docs/AUDIT.md). The Oskai who work the claimed sites
 // are hired crews paid in wages, rice and tools; they live in their own villages beside the sites, can walk off the job
 // and go on strike. The Research Division's two jobs and the shrine robbery are gone; Old Hollowtusk is moved, not shot.
 // Text changes ride edits32pg.py; this file holds what is easier as code.

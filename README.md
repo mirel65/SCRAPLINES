@@ -1,6 +1,6 @@
 # Scraplines
 
-The PG-13 edition of **Scrapline**, a walker-and-squads tactics game for phones, as an offline app.
+An edition of **Scrapline**, the walker-and-squads tactics game for phones, with the darker jobs taken out, as an offline app.
 
 ## Play on iPhone
 
@@ -17,7 +17,7 @@ Saves stay on the phone, separate from the original Scrapline app. To bring a ga
 - The Research Division jobs that treated the Oskai as samples or specimens are gone, and so is the shrine robbery.
 - A few lines of dialogue are reworded.
 
-Every finding is in `docs/PG13_AUDIT.md`; every changed or removed line, before and after, is in `docs/PG13_TEXT_CHANGES.md`.
+Every finding is in `docs/AUDIT.md`; every changed or removed line, before and after, is in `docs/TEXT_CHANGES.md`.
 
 ## Files
 
