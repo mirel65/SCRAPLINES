@@ -1,0 +1,5 @@
+s = open('../scrapline-v18.html').read()
+hook = "window.__S = () => ({ G, M, SAVE, CTX, renderHQ, callAirship, drawHQView, openHQ, fireRockets, startTour, cam, setZoom, defaultZoom, refreshViews, seedContracts, buildHQGround, CAVE, centerOn, hqView, startMission, MISSIONS, fleetInit, advanceDay, refreshOffers, contractInfo, endGame, walkerCond, defaultWalker, showBrief, drawJackrabbit, pilotRockets, updateHUD, drawMech, drawPony, drawBulwark, baseDecor, turretRing, wallTowers, BLD, clearBox, wallBox, GARAGE, garageWalls, B_: id => SAVE.base[id] || 0, caveClr, navPath, getCave: () => CAVE, getSpec: () => SPEC, getObst: () => obstacles, getBlk: () => blockers, drawVehicle, VEHICLES, drawPropShape, vehBanned, damage, explode, walkerBay, vehicleBay, setCtx: c => { const o = ctx; ctx = c; return o; } });\nboot();\n})();"
+assert s.count("boot();\n})();") == 1
+s = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' + s.replace("boot();\n})();", hook) + '</html>'
+open('page18.html','w').write(s)

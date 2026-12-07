@@ -1,0 +1,21 @@
+# Version 12 edits
+E('<title>Scrapline Version 11</title>', '<title>Scrapline Version 13</title>')
+E('Beta · Version 11<br>', 'Beta · Version 13<br>')
+# ---- the Jackrabbit's cannon takes the place of the rocket salvo
+E("function fireRockets(tx, ty) {\n", "function fireRockets(tx, ty) {\n  if (G.mech && G.mech.model === 'jackrabbit') return fireCannon(tx, ty);\n")
+E("function launchRocket(m) {\n", "function launchRocket(m) {\n  if (m.salvo.cannon) { launchShell(m); return; }\n")
+E("      if (k >= 1) { p.done = true; blastP(p.x, p.y, 30, 45); }\n", "      if (k >= 1) { p.done = true; blastP(p.x, p.y, 30, 45); }\n    } else if (p.kind === 'cshell') {\n      const k = Math.min(1, p.t / p.T); p.x = p.sx + (p.tx - p.sx) * k; p.y = p.sy + (p.ty - p.sy) * k;\n      if (k >= 1) { p.done = true; cshellLand(p); }\n")
+E("    } else if (p.kind === 'gshell') {\n      const a = Math.atan2(p.ty - p.sy, p.tx - p.sx);", "    } else if (p.kind === 'cshell') { drawCShell(p);\n    } else if (p.kind === 'gshell') {\n      const a = Math.atan2(p.ty - p.sy, p.tx - p.sx);")
+E("  m.repairing = !!G.heal", "  if (m.cKick > 0) m.cKick = Math.max(0, m.cKick - dt * 4);\n  m.repairing = !!G.heal")
+E("G.armed === 'rockets' ? `Tap where ${WALKERS[m.model || 'mule'].name} should put the salvo`", "G.armed === 'rockets' ? (m.model === 'jackrabbit' ? 'Tap where the Jackrabbit should put its cannon shell' : `Tap where ${WALKERS[m.model || 'mule'].name} should put the salvo`)")
+# ---- the Bulwark gets the same treatment as the other heavy walkers
+E("(e.kind === 'hopper' || e.kind === 'goliath') && dmg > 0 && !e.dead) hopperStun(e);", "(e.kind === 'hopper' || e.kind === 'goliath' || e.kind === 'bulwark') && dmg > 0 && !e.dead) hopperStun(e);")
+E("e.kind !== 'hopper' && e.kind !== 'goliath' && e.kind !== 'jtruck') {", "e.kind !== 'hopper' && e.kind !== 'goliath' && e.kind !== 'bulwark' && e.kind !== 'jtruck') {")
+E("(n.kind === 'hopper' || n.kind === 'goliath') && e.kind === 'mech') sc -= 70;", "(n.kind === 'hopper' || n.kind === 'goliath' || n.kind === 'bulwark') && e.kind === 'mech') sc -= 70;")
+E("e.kind === 'goliath' ? 14 :", "e.kind === 'goliath' || e.kind === 'bulwark' ? 14 :")
+E("n.kind !== 'goliath' && n.kind !== 'jtruck' && !n.fixed", "n.kind !== 'goliath' && n.kind !== 'bulwark' && n.kind !== 'jtruck' && !n.fixed")
+E("else if (n.kind === 'goliath') drawGoliath(n, false);", "else if (n.kind === 'goliath') drawGoliath(n, false); else if (n.kind === 'bulwark') drawBulwark(n, false);")
+E("(e.hp < e.maxHp || e.kind === 'hopper' || e.kind === 'goliath')", "(e.hp < e.maxHp || e.kind === 'hopper' || e.kind === 'goliath' || e.kind === 'bulwark')")
+E("e.kind === 'goliath' ? 54 :", "e.kind === 'goliath' || e.kind === 'bulwark' ? 54 :")
+E("s = e.kind === 'goliath' ? 9 :", "s = e.kind === 'goliath' || e.kind === 'bulwark' ? 9 :")
+E("n.kind === 'hopper' || n.kind === 'goliath') beast = n;", "n.kind === 'hopper' || n.kind === 'goliath' || n.kind === 'bulwark') beast = n;")

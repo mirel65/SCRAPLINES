@@ -1,0 +1,220 @@
+# missA: new player-facing strings (V31)
+
+All new (no "before"). Radio lines are `key: SPEAKER: text`; {S} is a squad lead, {DIR} a direction.
+
+## d_survey (p31_3_b_survey.js)
+
+- Title: Into the Ember Sea
+- Brief: Kestrel left a well station out in the Ember Sea forty years ago and never came back for it. Walk two survey trucks across the Red Reach to three survey points and keep them alive while the drills read the rock. The Varr ride these dunes in big bands. And the drivers swear something under the sand ate a truck last season.
+- Objectives: Walk the survey trucks to the salt pan / Survey the old Kestrel well / Survey under the north mesa
+- Radio:
+  - start: QUELL: Marta Quell, Ember Sea survey. Two trucks, three survey points. Walk them out and let the drills read the rock.
+  - start: SURVEYOR: Survey One and Two, rolling when you are. We do not drive alone out here.
+  - start: MULE: Sand to the horizon. Lovely.
+  - waiting: SURVEYOR: We are holding. Nobody near the trucks.
+  - waiting: SURVEYOR: Escort, where did you go? Trucks are stopped.
+  - threat: SURVEYOR: Varr on the trucks! Stopping!
+  - threat: SURVEYOR: They are at the cab! Get them off us!
+  - rolling: SURVEYOR: Clear. Rolling.
+  - rolling: SURVEYOR: Moving again.
+  - drill: SURVEYOR: On the point. Mast up, drill down.
+  - drill: SURVEYOR: Drill is turning. Keep them off us.
+  - o1: QUELL: First core is in. Salt over red rock. Next point is the old Kestrel well, north-east.
+  - riders: {S}: Riders! Coming in from the east on those armoured things!
+  - riders: QUELL: Varr riders. They want the trucks. Do not let them reach the cabs.
+  - ambush: {S}: Veils in the ruins! Ambush!
+  - ambush: {S}: They were waiting in the walls!
+  - o2: QUELL: Well core is in. Somebody drilled here forty years ago and left in a hurry. Last point is under the north mesa.
+  - camp: QUELL: War camp east of the last point. Big one. Drill fast.
+  - svWave: QUELL: More of them coming over the dunes. Keep the drill turning.
+  - svWave: {S}: Second band on the crest! They heard the horns!
+  - mawMiss: SURVEYOR: The ground just opened beside us! What was that?
+  - mawMiss: QUELL: That is not in any survey. Get those trucks moving!
+  - mawMiss: MULE: It missed. I do not think it meant to.
+  - mawLeave: QUELL: Seismic lost it. It went deep, heading east. Good riddance.
+  - truckLost: SURVEYOR: Truck is burning! Crew is out, crew is out!
+  - contested: SURVEYOR: Can not drill with spears in my face. Clear them off!
+  - win: QUELL: Third core is in. Emberite under all of it. Redwell Station is worth rebuilding.
+  - win: QUELL: Load up. The dropship is on its way.
+  - lose: QUELL: The trucks are gone. Pull out, all of you.
+- Card title: Into the Ember Sea
+- Card type: SURVEY
+- Card blurb: Kestrel left a well station in the Ember Sea forty years ago and never came back for it. Walk two survey trucks out to three survey points so the drills can read the rock. The Varr ride those dunes in big bands, and the drivers say something under the sand eats trucks.
+- Card pay: 110,000 cr + 10,000 a truck
+- Card winT: The survey is in: emberite under the Ember Sea, and an old well station worth rebuilding.
+- Card loseT: The survey convoy turned back. The job stays open.
+- Marker labels: SURVEY 1, SURVEY 2, SURVEY 3 (also painted on stakes), DRILLING, TRUCKS WAITING
+- Progress bar: drilling N% · contested · N of 2 trucks ; trucks N% · N of 2 · rolling | waiting for escort | under attack | starting up | on the point
+- Ledger: Contract; Survey trucks home
+- Trucks: SURVEY ONE; SURVEY TWO
+- Painted on the ground: REDWELL 31 KM; DZ-E3
+
+## d_water (p31_3_c_water.js)
+
+- Title: Water for the Tesh
+- Brief: The Tesh at Hollow Rock are down to the mud in their cistern. Redwell has water to spare and Quell wants friends out here. Walk the tanker up the dry wadi to the cairn where Kaddo's scouts wait, across the dunes to Hollow Rock, and hold the camp while the cistern fills. The Varr know what a water truck is worth.
+- Objectives: Walk the tanker up the dry wadi to the cairn / Cross the dunes to Hollow Rock / Hold while the cistern fills
+- Radio:
+  - start: QUELL: Tanker is full. Eight thousand litres for Hollow Rock. Walk it up the wadi, the Tesh meet you at the cairn.
+  - start: TANKER: Tanker driver. I go when the guns go.
+  - waiting: TANKER: Holding. I am not driving into that wadi alone.
+  - waiting: TANKER: Nobody near the tanker. I am stopped.
+  - threat: TANKER: They are on the tanker! Stopping!
+  - threat: TANKER: Spears on the cab!
+  - rolling: TANKER: Clear. Rolling.
+  - rolling: TANKER: Moving again.
+  - wadi: {S}: Ambush! Both banks of the wadi!
+  - wadi: {S}: They were lying in the scrub! Contact both sides!
+  - o1: KADDO: You are the water people. I am Kaddo. We walk with you to Hollow Rock.
+  - o1: QUELL: Kaddo leads the Tesh warriors. Be polite. They have waited two days on this cairn.
+  - o1: KADDO: Three days.
+  - storm: KADDO: Wind is coming. Stay close to the truck. In the sand you lose each other.
+  - crest: KADDO: Varr on the crest. They smell the water.
+  - crest: {S}: Crest is full of veils! They are coming down!
+  - o2: TESH: Water! The water is come!
+  - o2: QUELL: Run the hose. Fill that cistern and keep them off the truck.
+  - pumpWave: KADDO: They come for the water. They always come for the water.
+  - pumpWave: {S}: More Varr in the gap!
+  - pumpWave: KADDO: Another band. Hold the mouth of the rock.
+  - pumpHalf: TANKER: Half the tank is in. Keep them off me.
+  - contested: TANKER: Can not pump with Varr at the hose!
+  - haulerHit: TANKER: They are hitting the tank!
+  - haulerHit: TANKER: Tank is taking spears! I am leaking!
+  - haulerLow: TANKER: She is holed bad! I will not last much more!
+  - win: KADDO: The cistern is full. My people drink because of you. The Tesh remember this.
+  - win: QUELL: That is a friend made. Bring the tanker home empty.
+  - lose: QUELL: The tanker is gone, and the water with it. Pull back.
+- Card title: Water for the Tesh
+- Card type: ESCORT
+- Card blurb: The Tesh at Hollow Rock are down to the mud in their cistern. Walk a Redwell water tanker up the dry wadi, meet Kaddo's scouts at the cairn, cross the dunes and hold the camp while the cistern fills. The Varr know what a water truck is worth.
+- Card pay: 90,000 cr
+- Card winT: Hollow Rock has water. The Tesh call Redwell friends now.
+- Card loseT: The tanker never reached Hollow Rock. The Tesh are still waiting.
+- Marker labels: TANKER WAITING, CAIRN, HOLLOW ROCK, CISTERN
+- Progress bar: cistern N% · contested · tanker N% ; tanker N% · rolling | waiting for escort | under attack | starting up
+- Ledger: Contract
+- Tesh bands: Tesh slingers (lead Senna); Hollow Rock spears (lead Haddu)
+- Trucks: TANKER
+- Painted on the ground: HOLLOW ROCK; DZ-E4
+
+## d_maw (p31_3_d_maw.js)
+
+- Title: The Deepmaw
+- Brief: A Deepmaw has taken forty head of Tesh herd and two herders this season. It hunts the Sounding, a sand basin ringed by mesas. The Tesh dug three charge fields there last night. Plant a sounder on each, then keep still and let them call it onto the charges. When the charges are spent, Kaddo's drum brings it to us. Kill it, or hurt it badly enough that it never comes back.
+- Objectives: Reach the Sounding / Plant a sounder on each charge field / Draw the Deepmaw onto the charges / Kill the Deepmaw or drive it off
+- Radio:
+  - start: KADDO: This is the Sounding. The Deepmaw hunts here. My grandfather killed one here with fire and drums.
+  - start: QUELL: You bring the fire. The Tesh dug the charges. Get to the basin.
+  - o1: KADDO: Three fields, marked with blue cloth. Put your drums on them. Do not wake it yet.
+  - o1: QUELL: Stand on each field until the crew has the sounder set.
+  - planted: {S}: Sounder is set. Next field.
+  - planted: KADDO: Good. That one is ready.
+  - planted: {S}: Tripod down, hammer primed.
+  - o2: KADDO: Now the drum. Keep still. Do not walk. It hears walking.
+  - o2: QUELL: First sounder is live. Nobody move the walker.
+  - next: QUELL: Next sounder is live. Stay still and let it come.
+  - next: KADDO: Again. Be stones.
+  - blast: QUELL: Charges! Right under it!
+  - blast: KADDO: It burns! Shoot it now, while it is up!
+  - blast: {S}: Direct hit! Light it up!
+  - stray: KADDO: You walked. It heard you, not the drum.
+  - stray: QUELL: It is coming for the walker! Stop moving!
+  - o3: KADDO: No more charges. Now my drum, in the middle. When it comes up, kill it.
+  - o3: QUELL: Keep clear of that drum. It comes up right under it.
+  - varr: KADDO: Varr in the north gap. They come to steal the carcass.
+  - varr: {S}: Veils coming through the north gap!
+  - driven: QUELL: It is going deep, heading south and down. It will not come back to the Sounding.
+  - driven: KADDO: It runs from the Tesh now. That is enough.
+  - killed: KADDO: The Deepmaw is dead. My grandfather would sing tonight.
+  - killed: QUELL: That is the biggest thing I have ever seen die. Somebody photograph it.
+  - win: KADDO: The herds can come back to the Sounding.
+  - win: QUELL: Good hunting. Fly them home.
+  - lose: QUELL: Pull out. Back to the lander, all of you.
+- Card title: The Deepmaw
+- Card type: HUNT
+- Card blurb: A Deepmaw has taken forty head of Tesh herd this season. The Tesh dug charges in the Sounding, the basin where it hunts. Plant sounders on the charge fields, keep still while they call it in, then kill it or drive it off for good.
+- Card pay: 160,000 cr + 60,000 if it dies
+- Card loseT: The Deepmaw still hunts the Sounding.
+- Result line: The Deepmaw
+- Result line: The Deepmaw of the Sounding is dead. The Tesh will sing about this one.
+- Result line: The Deepmaw went deep and left the Sounding to the Tesh herds.
+- Result line: The Deepmaw still hunts the Sounding.
+- Marker labels: THE SOUNDING, CHARGE FIELD 1/2/3, KEEP STILL, TESH DRUM, DEEPMAW; sounder tags SOUNDER 1/2/3 and TESH DRUM
+- Progress bar: N of 3 sounders set ; N of 3 charges fired · Deepmaw N% ; Deepmaw N% · goes deep in Ns ; Deepmaw dead
+- Ledger: Contract; Deepmaw killed
+- Tesh bands: Tesh slingers (lead Yeso)
+- Painted on the ground: DZ-E5
+
+## d_nests (p31_3_e_nests.js)
+
+- Title: The Warrens
+- Brief: The sandskitters breed in the Warrens, a maze of red buttes south of Hollow Rock, and come out at night to strip the Tesh herds to the bone. Burn their five burrows: stand on a hole long enough and the crews torch it, or blow it in. A spineback herd dens in the middle of the maze. Kaddo brings his hunters.
+- Objectives: Burn the three southern burrows / Break the spineback den / Burn the two northern burrows
+- Radio:
+  - start: KADDO: The Warrens. The skitters breed in the rock and come out to eat our herds. Burn the holes.
+  - start: QUELL: Five burrows. Stand on a hole and the crews will torch it, or blow it in with something big.
+  - nestOn: {S}: On the burrow. Torches out.
+  - nestOn: {S}: Pouring fuel down the hole.
+  - nestDown: {S}: Burrow is burning. Next one.
+  - nestDown: KADDO: Good fire. Next hole.
+  - nestDown: {S}: That hole is done. It caved right in.
+  - nestHot: {S}: Can not torch it with skitters all over us!
+  - nestHot: KADDO: Kill the little ones first. Then burn.
+  - o1: KADDO: South holes are burned. Now the spinebacks. They den in the middle rocks. A big mother with them.
+  - den: {S}: Spinebacks in the hollow! Big one in the middle!
+  - den: KADDO: The mother. Do not stand in front of her.
+  - o2: KADDO: The den is broken. Two holes left, north.
+  - win: KADDO: The Warrens are quiet. The herds can graze the south flats again.
+  - win: QUELL: Nice work. Fly them home.
+  - lose: QUELL: Get out of the maze. Back to the lander.
+- Card title: The Warrens
+- Card type: CLEARANCE
+- Card blurb: Sandskitters breed in the Warrens, a maze of red buttes south of Hollow Rock, and strip the Tesh herds at night. Burn their five burrows and break the spineback den in the middle. Kaddo brings his hunters.
+- Card pay: 100,000 cr
+- Card winT: The Warrens are burned out. The Tesh herds graze the south flats again.
+- Card loseT: The skitters still hold the Warrens.
+- Marker labels: BURROW, DEN
+- Progress bar: N burrows left · torching N% ; N burrow left ; N spinebacks in the den / N spineback in the den
+- Ledger: Contract
+- Tesh bands: Tesh slingers (lead Mirr)
+- Painted on the ground: DZ-E6
+
+## d_oath (p31_3_f_oath.js)
+
+- Title: Oath at Isha's Well
+- Brief: Every Tesh clan has come to Isha's Well, the oldest water in the Ember Sea, to swear an oath to Redwell. The Varr know it and they are coming from three sides to break the gathering for good. Hold the well beside the Tesh spears until the sun moves, then break whatever Ul-Sarrak sends last. Mother Isha and the well must both live.
+- Objectives: Reach Isha / ,  / , 
+- Radio:
+  - start: QUELL: The Tesh are gathering at Isha's Well to swear their oath. The Varr know it. Kaddo asked for us by name.
+  - start: ISHA: You brought water to Hollow Rock. Now guard the oldest well. Stand with my people.
+  - o1: ISHA: Every clan is here. If the well falls, the oath falls with it.
+  - o1: KADDO: Horns. North. They come.
+  - wave: KADDO: Varr from the {DIR}!
+  - wave: TESH: They come from the {DIR}! Many!
+  - wave: {S}: Contact, {DIR} side! Big group!
+  - wave: KADDO: More from the {DIR}. Hold the stones.
+  - rider: KADDO: A chief on a spineback. Kill the beast, then the man.
+  - wellHit: ISHA: They are fouling the well! Drive them off!
+  - wellHit: TESH: Varr at the well!
+  - wellLow: ISHA: The well wall is breaking! Do not let them in!
+  - ishaHit: KADDO: Mother Isha is hurt! Guard her!
+  - half: ISHA: Half the day is gone and the well still stands.
+  - half: QUELL: You are halfway. Keep them off the stones.
+  - last: KADDO: That is Ul-Sarrak's banner. He sent his own riders.
+  - last: QUELL: Last band, coming from the north. Break it and this is over.
+  - o2: ISHA: The sun has moved and the well still stands. Break the last of them.
+  - win: ISHA: The Tesh swear to Redwell. Our spears are yours, our water is yours to share.
+  - win: KADDO: Now you are our people. Kaddo fights where you say.
+  - win: QUELL: Well. We have vassals. I will need a bigger ledger.
+  - lose: QUELL: The oath is broken. Get our people out of there.
+- Card title: Oath at Isha's Well
+- Card type: DEFENCE
+- Card blurb: Every Tesh clan is gathering at Isha's Well to swear to Redwell, and the Varr are coming from three sides to break the gathering. Hold the oldest well in the Ember Sea beside the Tesh spears, then break Ul-Sarrak's war band. Win and the Tesh are ours.
+- Card pay: 140,000 cr
+- Card winT: The Tesh have sworn to Redwell. Their spears and their tribute are ours now.
+- Card loseT: The gathering at Isha's Well was broken. The Tesh will gather again.
+- Marker labels: ISHA'S WELL, HOLD THE WELL, WAR BAND
+- Progress bar: holding N% · well N% · Isha N% ; N in the war band · well N% · Isha N% ; well N% · Isha N%
+- Ledger: Contract
+- Tesh bands: Mother Isha (lead Isha); Well spears (lead Doran); Tesh slingers (lead Sarai); Hollow Rock slings (lead Teo)
+- Painted on the ground: DZ-E7
